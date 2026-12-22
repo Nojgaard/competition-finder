@@ -37,10 +37,21 @@ CATEGORIES = (
 # single page each, catch most of those.
 OVERVIEWS = ("nye-konkurrencer/", "konkurrencer-der-slutter-snart/")
 # Looked for anywhere in the title or organiser, so "barnevogn" also finds
-# "barnevogne" and "baby" also finds "BabySam".
+# "barnevogne" and "baby" also finds "BabySam". Short words are risky for the same
+# reason: "pusle" would find "puslespil", and "amning" would find "indramning".
 KEYWORDS = (
-    "barnevogn", "klapvogn", "autostol", "babyalarm",
-    "bleer", "pusletaske", "gravid", "baby",
+    "baby", "gravid", "barsel", "nyfødt", "newborn", "spædbarn", "spædbørn",
+    "småbørn", "barnedåb",
+    # Transport
+    "barnevogn", "klapvogn", "kombivogn", "søskendevogn", "autostol", "barnesæde",
+    "bæresele",
+    # Sleep and furniture
+    "tremmeseng", "slyngevugge", "babyalarm", "højstol", "barnestol", "skråstol",
+    # Changing and feeding
+    "bleer", "pusletaske", "puslebord", "puslepude", "ammepude", "brystpumpe",
+    "sutteflaske",
+    # Brands
+    "pampers", "libero", "bugaboo", "cybex", "emmaljunga",
 )
 
 _MAX_PAGES = 30

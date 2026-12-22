@@ -22,7 +22,7 @@ Add a module in `competition_finder/sources/` with a `NAME` and a `fetch()` that
 - `robots.txt` allows the listing and detail pages and closes `/go/` and `/soeg/`. It is checked again on every run.
 - The site's sign-up links go through `/go/`. They are saved for you to click, but never opened by the code. Some are affiliate links.
 - Its category pages repeat some cards and leave a few competitions out, so the lists of new and soon-ending competitions are read too. One can still be missed.
-- The keywords are in `competition_finder/sources/vindgratis.py`.
+- The keywords cover baby gear, pregnancy, newborns and a few baby brands. They are in `competition_finder/sources/vindgratis.py`, and match anywhere in the title or organiser name.
 
 ## Rules that are guesses
 
