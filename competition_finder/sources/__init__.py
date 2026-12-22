@@ -20,7 +20,9 @@ class SourceError(Exception):
     """A source did not deliver, so the page must not be updated."""
 
 
-SOURCES: list[Source] = []
+from . import vindgratis  # noqa: E402 - needs SourceError above
+
+SOURCES: list[Source] = [vindgratis]
 
 
 def fetch_all(sources: Iterable[Source]) -> list[Competition]:
