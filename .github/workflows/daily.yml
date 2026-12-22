@@ -34,7 +34,7 @@ jobs:
       - run: pytest
 
   # Everything must succeed for the page to be deployed, so a failed or empty
-  # source stops here, before the saved state or the published page is touched.
+  # required source stops here, before the saved state or the published page is touched.
   build:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -42,6 +42,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # push the state branch
+    outputs:
+      incomplete: ${{ steps.refresh.outputs.incomplete }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,7 +59,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Refresh competitions and build the page
-        run: python -m competition_finder
+        id: refresh
+        # 3 means the page was written without a source that isn't required. The
+        # report job below fails for that, after the page is published.
+        run: |
+          status=0
+          python -m competition_finder || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "incomplete=true" >>"$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
 
       - name: Check the build output
         run: test -s site/index.html && test -s data/competitions.json
@@ -84,6 +96,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Turns the run red, so GitHub sends a notification about the source.
+  report:
+    needs: [build, deploy]
+    if: needs.build.outputs.incomplete == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "::error::The page was published, but a source failed. See the warning in the build job."
+          exit 1
 
   # GitHub turns off schedules in public repositories after 60 days without
   # activity, and does not say what counts. Enabling the workflow again on each
