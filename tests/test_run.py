@@ -12,10 +12,14 @@ from competition_finder.sources import SourceError, fetch_all
 class FakeSource:
     NAME = "fake.example"
 
-    def __init__(self, competitions):
+    def __init__(self, competitions, required=True, error=None):
         self.competitions = competitions
+        self.REQUIRED = required
+        self.error = error
 
     def fetch(self):
+        if self.error:
+            raise self.error
         return self.competitions
 
 
@@ -50,6 +54,22 @@ def test_missing_state_is_empty_but_corrupt_state_is_an_error(tmp_path):
 def test_a_source_with_no_results_fails_even_when_others_deliver():
     with pytest.raises(SourceError, match="fake.example"):
         fetch_all([FakeSource([REAL]), FakeSource([])])
+
+
+def test_a_source_that_is_not_required_may_find_nothing():
+    assert fetch_all([FakeSource([REAL]), FakeSource([], required=False)]) == ([REAL], [])
+
+
+def test_a_required_source_that_fails_stops_the_run(run, tmp_path):
+    assert run(sources=[FakeSource([], error=SourceError("down")), FakeSource([REAL])]) == 1
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_failure_elsewhere_is_reported_after_writing_the_page(run, tmp_path, capsys):
+    broken = FakeSource([], required=False, error=SourceError("other.example: down"))
+    assert run(sources=[broken, FakeSource([REAL])]) == cli.INCOMPLETE
+    assert "Vind bløde bleer" in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "other.example: down" in capsys.readouterr().err
 
 
 def test_failed_run_writes_nothing(run, tmp_path):

@@ -23,18 +23,25 @@ plan if the repository is made private again
 To stop publishing, disable the workflow under Actions > Daily update. To take
 the page down as well, unpublish it under Settings > Pages.
 
-## Rules of the source
+## Rules of the sources
 
 On 22 December 2026, vindgratis.dk's `robots.txt` allowed its listing and detail
 pages and closed only `/go/` and `/soeg/`. No terms of use were found. So nothing
 found forbids showing its listings here, but nothing explicitly allows it either.
 
+On the same day, babysam.dk's `robots.txt` allowed its sitemap and competition
+pages, and nothing about automated reading was found in its terms of sale.
+
 ## When something fails
 
 The `build` job stops at the first step that fails, and the `deploy` job only runs
-after it succeeds. If a source fails or returns nothing, the run turns red and
+after it succeeds. If vindgratis.dk fails or returns nothing, the run turns red and
 both the published page and the saved state stay as they were. If only publishing
 fails, the new state is already saved, and the next run publishes it.
+
+If only BabySam fails, the page is still published, and then the `report` job
+turns the run red. BabySam's competitions that were already known stay on the
+page until their deadline.
 
 GitHub turns off schedules in public repositories after 60 days without activity
 and does not define activity
