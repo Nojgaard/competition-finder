@@ -39,6 +39,13 @@ the `CLOUDFLARE_PAGES_PROJECT` variable is missing.
 
 4. **Turn publishing on.** On the Variables tab of the same page, add
    `CLOUDFLARE_PAGES_PROJECT` with the project name.
+   Wait until the first source is merged, because the daily run fails without
+   one.
+
+   On 22 December 2026, vindgratis.dk's `robots.txt` allowed its listing and
+   detail pages and closed only `/go/` and `/soeg/`. No terms of use were found.
+   So nothing found forbids showing its listings here, but nothing explicitly
+   allows it either.
 
 5. **Try it.** Under Actions > Daily update, choose Run workflow on `main`. Then
    check that the page opens.
