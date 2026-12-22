@@ -83,14 +83,20 @@ def test_finds_the_next_page():
 @pytest.mark.parametrize(
     "text",
     ["Vind en BARNEVOGN", "To klapvogne", "Autostole", "Babyalarm", "Stofbleer",
-     "Pusletaske", "Til gravide", "Gavekort · BabyEksempel"],
+     "Pusletaske", "Til gravide", "Gavekort · BabyEksempel",
+     "Barselspakke", "Til nyfødte", "Tremmeseng", "Et års forbrug af Pampers"],
 )
 def test_keywords_match(text):
     assert vindgratis.matches_keyword(text)
 
 
-def test_keywords_leave_the_rest_out():
-    assert not vindgratis.matches_keyword("Vind en støvsuger · Testhuset")
+@pytest.mark.parametrize(
+    "text",
+    ["Vind en støvsuger · Testhuset", "Vind et puslespil", "Vind indramning af et billede",
+     "Tag en ven med og vind sammen", "Vind en barstol"],
+)
+def test_keywords_leave_the_rest_out(text):
+    assert not vindgratis.matches_keyword(text)
 
 
 # The whole source, against a site made of the invented pages
