@@ -9,13 +9,15 @@ Cloudflare Pages. Pull requests run the tests only.
 GitHub Pages works from a private repository only on a paid GitHub plan, and
 the published site is still public
 ([GitHub docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)).
-Cloudflare Pages takes the built page from any repository, and Cloudflare Access
-can put a login in front of it. `noindex` only asks search engines not to list
-the page. It does not stop anyone from opening it.
+Cloudflare Pages takes the built page from any repository.
+
+The page is public: anyone with the address can open it. `noindex` only asks
+search engines not to list it. See [Adding a login](#adding-a-login) to change
+that.
 
 ## Setup
 
-Nothing is published until step 5, because the `publish` job is skipped while
+Nothing is published until step 4, because the `publish` job is skipped while
 the `CLOUDFLARE_PAGES_PROJECT` variable is missing.
 
 1. **Create the Pages project.** With a free Cloudflare account and Node.js on
@@ -27,36 +29,36 @@ the `CLOUDFLARE_PAGES_PROJECT` variable is missing.
    npx wrangler pages project create <name> --production-branch=main
    ```
 
-2. **Add a login (skip this if the page may be public).** Follow
-   ["Enable Access on your `*.pages.dev` domain"](https://developers.cloudflare.com/pages/platform/known-issues/).
-   Both the main address and the preview addresses need a policy, since every
-   deployment also gets its own preview address. Add the allowed email addresses
-   to both policies. Cloudflare asks for payment details when you first set this
-   up, but says it does not charge on the Free plan
-   ([Cloudflare docs](https://developers.cloudflare.com/cloudflare-one/setup/)).
-   Open the address in a private window and check that you get a login.
-
-3. **Create an API token** in the Cloudflare dashboard with the single
+2. **Create an API token** in the Cloudflare dashboard with the single
    permission Account > Cloudflare Pages > Edit
    ([Cloudflare docs](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)).
 
-4. **Add two repository secrets** in GitHub under Settings > Secrets and
+3. **Add two repository secrets** in GitHub under Settings > Secrets and
    variables > Actions > Secrets: `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`.
 
-5. **Turn publishing on.** On the Variables tab of the same page, add
+4. **Turn publishing on.** On the Variables tab of the same page, add
    `CLOUDFLARE_PAGES_PROJECT` with the project name.
 
-6. **Try it.** Under Actions > Daily update, choose Run workflow on `main`. Then
-   check that the page opens, and that a private window still asks for a login if
-   you did step 2.
+5. **Try it.** Under Actions > Daily update, choose Run workflow on `main`. Then
+   check that the page opens.
 
-7. **Check failure emails.** In your GitHub notification settings, turn on
+6. **Check failure emails.** In your GitHub notification settings, turn on
    notifications for Actions. GitHub sends them for scheduled runs to the person
    who created the workflow or last changed its schedule.
 
 To stop publishing, delete the `CLOUDFLARE_PAGES_PROJECT` variable. The last
 published page stays up until you delete the Pages project.
+
+## Adding a login
+
+To limit the page to people you choose, follow
+["Enable Access on your `*.pages.dev` domain"](https://developers.cloudflare.com/pages/platform/known-issues/).
+Both the main address and the preview addresses need a policy, since every
+deployment also gets its own preview address. Add the allowed email addresses to
+both. Cloudflare asks for payment details when you first set this up, but says it
+does not charge on the Free plan
+([Cloudflare docs](https://developers.cloudflare.com/cloudflare-one/setup/)).
 
 ## When something fails
 
