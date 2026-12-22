@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "competition-finder"
+version = "0.1.0"
+description = "Personal page listing Danish competitions with baby prizes"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1",
+    "tzdata; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["competition_finder", "competition_finder.sources"]
+
+[tool.setuptools.package-data]
+competition_finder = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
