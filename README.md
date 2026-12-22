@@ -2,11 +2,12 @@
 
 Builds a personal, static page in Danish that lists competitions with baby prizes, sorted by deadline.
 
-There is no real source yet, so only the sample data works.
+Competitions come from [vindgratis.dk](https://www.vindgratis.dk/): everything in its children's category, plus whatever matches a keyword in its other categories. Collecting takes about a minute, because it pauses between requests.
 
 ```sh
 pip install -e ".[dev]"
 python -m competition_finder --sample   # writes site/index.html
+python -m competition_finder            # collects real competitions
 pytest
 ```
 
@@ -16,7 +17,17 @@ Without `--sample`, the command collects from every source in `competition_finde
 
 Add a module in `competition_finder/sources/` with a `NAME` and a `fetch()` that returns a list of `Competition`, and add it to `SOURCES`. Leave unknown details as `None`. Deduplication, expiry and sorting happen afterwards.
 
+## vindgratis.dk
+
+- `robots.txt` allows the listing and detail pages and closes `/go/` and `/soeg/`. It is checked again on every run.
+- The site's sign-up links go through `/go/`. They are saved for you to click, but never opened by the code. Some are affiliate links.
+- Its category pages repeat some cards and leave a few competitions out, so the lists of new and soon-ending competitions are read too. One can still be missed.
+- The keywords are in `competition_finder/sources/vindgratis.py`.
+
 ## Rules that are guesses
+
+- "baby" is a keyword too, so prizes from shops such as BabySam are found. It can also match things that are not for babies.
+- If vindgratis.dk gives no prize value, a value stated in the title is used.
 
 - You can still enter on the deadline day itself, in Danish time.
 - Competitions without a deadline come last. They disappear 14 days after a source last listed them.
