@@ -1,0 +1,76 @@
+name: Daily update
+
+on:
+  schedule:
+    # Off the hour, because GitHub delays or drops jobs at busy times.
+    - cron: "17 5 * * *"
+      timezone: "Europe/Copenhagen"
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # "Today" decides which competitions have expired.
+  TZ: Europe/Copenhagen
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - run: pytest
+
+  # Every step must succeed for the next to run, so a failed or empty source
+  # stops the job before the saved state or the published page is touched.
+  publish:
+    needs: test
+    # Off until the setup in docs/publishing.md is done.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the state branch
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+
+      - name: Restore state
+        run: gh auth setup-git && scripts/state.sh restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Refresh competitions and build the page
+        run: python -m competition_finder
+
+      - name: Check the build output
+        run: test -s site/index.html && test -s data/competitions.json
+
+      - name: Save state
+        run: gh auth setup-git && scripts/state.sh save
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.176.2"
+          command: pages deploy site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
