@@ -1,39 +1,15 @@
 [
   {
-    "title": "Vind din egen ordre eller dagens julekalendergave",
-    "url": "https://www.vindgratis.dk/go/72672/",
+    "title": "Vind et BabyMoon Spaophold for 2 til en værdi af 6.000 kr.",
+    "url": "https://www.vindgratis.dk/go/72737/",
     "source": "vindgratis.dk",
-    "organiser": "BabyGear",
-    "prize_value": null,
-    "deadline": "2026-12-24",
+    "organiser": "Hotel Vejlefjord",
+    "prize_value": 6000,
+    "deadline": "2026-12-27",
     "sample": false,
-    "id": "70b8ceb4cb9b",
-    "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
-  },
-  {
-    "title": "Vind din ønskeliste!",
-    "url": "https://www.babysam.dk/vind-din-oenskeliste",
-    "source": "babysam.dk",
-    "organiser": "BabySam",
-    "prize_value": 3000,
-    "deadline": "2026-12-24",
-    "sample": false,
-    "id": "1b7026e62078",
-    "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
-  },
-  {
-    "title": "Vind præmier i LEGO-adventskonkurrencer",
-    "url": "https://www.vindgratis.dk/go/72031/",
-    "source": "vindgratis.dk",
-    "organiser": "LEGO Entusiasterne Danmark / Proshop",
-    "prize_value": null,
-    "deadline": "2026-12-24",
-    "sample": false,
-    "id": "b86d0aaad28a",
-    "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
+    "id": "76ebbbbf8654",
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
   },
   {
     "title": "Vind LEGO Botanicals Bouquet of Roses til en værdi af 349 kr",
@@ -45,7 +21,7 @@
     "sample": false,
     "id": "afecf5e49156",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
+    "last_seen": "2026-12-25"
   },
   {
     "title": "Vind et BabySam-gavekort på 1.000 kr.",
@@ -57,7 +33,7 @@
     "sample": false,
     "id": "d4b1d6fc3340",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
+    "last_seen": "2026-12-25"
   },
   {
     "title": "Vind LEGO Home Alone (21330)",
@@ -69,6 +45,18 @@
     "sample": false,
     "id": "233ffdf400b8",
     "first_seen": "2026-12-22",
-    "last_seen": "2026-12-23"
+    "last_seen": "2026-12-25"
+  },
+  {
+    "title": "Vind en LEGO® PlayStation",
+    "url": "https://www.vindgratis.dk/go/72734/",
+    "source": "vindgratis.dk",
+    "organiser": "Proshop",
+    "prize_value": 1000,
+    "deadline": "2027-01-04",
+    "sample": false,
+    "id": "836841023dbd",
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
   }
 ]
